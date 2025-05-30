@@ -1,48 +1,36 @@
-# NYTIMES Spelling Bee - Remade by Alex Prencis
-# Needed modules: numpy, random
+"""NYTIMES Spelling Bee - Remade by Alex Prencis"""
 
-# IMPORTS
 import numpy as np
 import random
 
-# WELCOME
-print("Welcome to Buggy Spelling Bee!")
-Rules = "\nFind words using the 'pin letter' (Denoted in bold) and the 6 other given letters!\nAll valid words must...\n - Be 4 or more letters long\n - Includes the pin letter\n - Only use the 7 given letters\n\nScoring:\n - 4 letters = +(1) point\n - n > 4 letters = +(n) points\n - Panagram (Use all 7 letters in a word) = +(n+7) points"
-# MENU
-Menu = True
-while Menu == True:
-    print("1) Start\n2) Rules\nq) Quit")
-    w = input("--> Input: ").upper()
-    match w:
-        # Rules
-        case "2":
-            print(Rules + "\n")
-        case "2)":
-            print(Rules + "\n")
-        case "RULES":
-            print(Rules + "\n")
-        case "?":
-            print(Rules + "\n")
-        # Start
-        case "1":
-            print("Start!\n")
-            Menu = False
-        case "1)":
-            print("Start!\n")
-            Menu = False
-        case "START":
-            print("Start!\n")
-            Menu = False
-        # Quit
-        case "Q":
-            print("Bye!")
-            quit()
-        case "Q)":
-            print("Bye!")
-            quit()
+Rules = ("\nFind words using the 'pin letter' (Denoted in bold) and the 6 "
+         + "other given letters!\nAll valid words must...\n - Be 4 or more "
+         + "letters long\n - Includes the pin letter\n - Only use the 7 "
+         + "given letters\n\nScoring:\n - 4 letters = +(1) point\n - n > 4 "
+         + "letters = +(n) points\n - Panagram (Use all 7 letters in a word) "
+         + "= +(n+7) points\n"
+        )
 
-        case _:
-            print("Invalid Command, Type '1', '2', or 'q' for actions\n")
+def menu_loop():
+    print("Welcome to Alex's Spelling Bee!")
+
+    while True:
+        print("1) Start\n2) Rules\nq) Quit")
+        input_str = input().upper()
+        match input_str:
+            case '1':
+                print("Start!\n")
+                return
+            case '2':
+                print(Rules)
+            case 'Q':
+                print("Bye!")
+                quit()
+            case _:
+                print("Invalid Command, Type '1', '2', or 'q' for actions\n")
+
+menu_loop()
+
 # GAME LOOP
 WordCounterTot = 1
 Score = 0
@@ -106,7 +94,7 @@ with open(r"Dictionary.txt", "r") as f:
                     # >min words
                     if (len(wTot) - 1) > 4:
                         # Panagram
-                        if set(w) == set(PanagramL):
+                        if set(wTot) == set(PanagramL):
                             ScoreTot = ScoreTot + 7 + (len(wTot) - 1)
                         # Longer Words
                         else:
